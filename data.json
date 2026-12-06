@@ -247,7 +247,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8072970",
    "subtitle": "유소년 선수의 체력은 나이가 아니라 성장 시점에 따라 달라진다",
    "body": "종단 연구 32편(약 12,000명)을 종합한 체계적 문헌고찰. 속도·순발력·민첩성 향상이 PHV 전후에 비선형으로 몰리고 시기도 달라, 한 번의 측정이 아니라 장기 추적으로 선수를 판단해야 한다고 말한다.",
-   "date": "2026-12-04"
+   "date": "2026-12-04",
+   "article": "posts/202612-motor-performance-longitudinal.md"
   },
   {
    "id": "202612-elite-adolescent-training-management",
@@ -302,7 +303,8 @@
    "url": "https://doi.org/10.1177/17479541261438438",
    "subtitle": "U18→U19→U21로 올라갈수록 달라지는 경기 속 달리기 요구",
    "body": "프리미어리그 아카데미 1곳의 U18·U19·U21 경기를 2시즌 동안 GPS로 분석했다(45명, 305건). 총 이동거리는 비슷하지만 고강도 질주와 가감속은 나이가 올라갈수록 늘었고, 측면 미드필더의 요구가 가장 컸다. 연령대 이동 시 맞춤 체력 준비가 필요하다고 본다. 한 구단 자료라는 한계가 있다.",
-   "date": "2026-12-05"
+   "date": "2026-12-05",
+   "article": "posts/202612-uefa-youth-league-match-running.md"
   },
   {
    "id": "202612-isometric-strength-sprint-academy",
