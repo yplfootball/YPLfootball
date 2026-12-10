@@ -272,10 +272,11 @@
       "type": "논문",
       "status": "요약됨",
       "source": "Scardina et al., Frontiers in Sports and Active Living, 2026",
-      "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2026.1856821/full",
+      "url": "https://doi.org/10.3389/fspor.2026.1856821",
       "subtitle": "같은 나이라도 성숙도(PHV)에 따라 체력 격차가 크다",
-      "body": "U13~U16 남자 44명을 성숙도별(PHV 전·중·후)로 비교한 횡단 연구. PHV 후 집단이 점프·스프린트·VO2max·파워 모두에서 앞섰고, 파워 차이가 가장 컸다. 선수 평가와 선발에서 성숙도를 고려해 늦게 크는 선수에 대한 편향을 줄이자고 제안한다. 표본이 작은 연구라는 한계가 있다.",
-      "date": "2026-12-05"
+      "body": "이탈리아 한 클럽의 U13~U16 남자 44명(평균 13.1세)을 성숙도(PHV 전·전후·후)별로 비교한 횡단 연구. PHV 후 집단이 점프·스프린트·VO2max·파워 모두에서 크게 앞섰고, 파워 차이가 가장 컸다. 같은 나이라도 성숙 시기에 따라 체력 격차가 크므로, 평가와 선발에서 성숙도를 함께 보자고 제안한다. 표본이 작고 한 클럽 자료라는 한계가 있다.",
+      "date": "2026-12-05",
+      "article": "posts/202612-maturity-athletic-performance.md"
     },
     {
       "id": "202612-uefa-youth-league-match-running",
