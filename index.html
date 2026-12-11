@@ -102,6 +102,19 @@ a { color: inherit; }
 .slinks a { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; font-weight: 600; font-size: 14px; }
 .moreb { justify-self: start; }
 
+/* search */
+.sbtn { width: 40px; min-height: 40px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); display: inline-grid; place-items: center; flex: none; text-decoration: none; }
+.sbtn svg { width: 20px; height: 20px; fill: currentColor; }
+.sbtn[aria-current="page"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (max-width: 560px) { .sbtn { order: 1; margin-left: auto; } .links { order: 2; } }
+.hsearch { display: flex; gap: 8px; margin-top: 4px; }
+.hsearch .search { flex: 1 1 auto; min-width: 0; }
+mark { background: rgba(184, 216, 192, .28); color: var(--ink); border-radius: 3px; padding: 0 1px; }
+.frow .snip { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.frow .where { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.sugg { display: grid; gap: 8px; }
+.chip .n { opacity: .7; margin-left: 6px; }
+
 /* room page */
 .page-head { padding-block: 24px 4px; display: grid; gap: 10px; }
 .page-head .t-cat { color: var(--accent); margin: 0; }
@@ -481,7 +494,8 @@ img { max-width: 100%; }
       h("nav", { class: "links", "aria-label": "자료실" },
         ORDER.map(function (k) {
           return h("a", { href: "#" + k, "aria-current": S.route === k ? "page" : null, text: ROOMS[k].short });
-        })));
+        })),
+      h("a", { class: "sbtn", href: "#search", "aria-label": "통합 검색", "aria-current": S.route === "search" ? "page" : null }, svg("M10.5 3a7.5 7.5 0 1 0 4.7 13.4l4.4 4.4 1.4-1.4-4.4-4.4A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z")));
   }
   function emptyState(room) {
     return h("div", { class: "empty" },
@@ -527,6 +541,106 @@ img { max-width: 100%; }
       h("p", { class: "ft", text: a.title }),
       sub ? h("p", { class: "fs", text: sub }) : null);
   }
+  function homeSearch() {
+    var inp = h("input", { class: "search", type: "search", placeholder: "자료 검색 (제목, 내용, 태그)", "aria-label": "통합 검색", autocomplete: "off", "data-key": "hq", id: "f-hq" });
+    inp.value = S.drafts.hq || "";
+    inp.addEventListener("input", function () { S.drafts.hq = inp.value; });
+    return h("form", { class: "hsearch", role: "search", onsubmit: function (e) { e.preventDefault(); S.carryQ = (S.drafts.hq || "").trim(); S.drafts.hq = ""; location.hash = "#search"; if (S.route === "search") { S.q = S.carryQ; S.drafts.q = S.q; S.carryQ = ""; sched(); } } },
+      inp, h("button", { class: "btn", type: "submit", text: "검색" }));
+  }
+  /* ---------- global search ---------- */
+  function flat(v) {
+    if (v == null) return "";
+    if (Array.isArray(v)) return v.map(flat).join(" ");
+    if (typeof v === "object") return Object.keys(v).map(function (k) { return flat(v[k]); }).join(" ");
+    return String(v);
+  }
+  function plainMd(t) { return String(t || "").replace(/^\s*>\s?/gm, "").replace(/[#*`|]/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ").trim(); }
+  function hl(text, toks) {
+    text = String(text);
+    if (!toks.length) return [text];
+    var low = text.toLowerCase(), marks = [], i, t, at;
+    toks.forEach(function (tk) { at = 0; while ((i = low.indexOf(tk, at)) >= 0) { marks.push([i, i + tk.length]); at = i + tk.length; } });
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var out = [], pos = 0;
+    marks.forEach(function (m) { if (m[0] < pos) { if (m[1] > pos) { out.push(h("mark", { text: text.slice(pos, m[1]) })); pos = m[1]; } return; } if (m[0] > pos) out.push(text.slice(pos, m[0])); out.push(h("mark", { text: text.slice(m[0], m[1]) })); pos = m[1]; });
+    if (pos < text.length) out.push(text.slice(pos));
+    return out;
+  }
+  function snippet(text, toks) {
+    var low = text.toLowerCase(), best = -1;
+    toks.forEach(function (tk) { var i = low.indexOf(tk); if (i >= 0 && (best < 0 || i < best)) best = i; });
+    if (best < 0) return null;
+    var a = Math.max(0, best - 36), b = Math.min(text.length, best + 90);
+    return (a > 0 ? "…" : "") + text.slice(a, b) + (b < text.length ? "…" : "");
+  }
+  function searchFields(a) {
+    var art = S.articles[a.id], at = art && art.state === "ok" ? plainMd(art.text) : "";
+    return [
+      ["제목", 5, a.title], ["태그·주제", 4, topicsOf(a).join(" ") + " " + flat(a.tags)], ["요약", 3, a.subtitle],
+      ["분류", 2, [a.category, a.source, a.type, a.status, flat(a.audience)].join(" ")],
+      ["내용", 2, [a.conclusion, a.body].join(" ")],
+      ["수치·차트", 2, flat(a.stats) + " " + (Array.isArray(a.charts) ? a.charts.map(function (c) { return c.title + " " + flat(c.labels) + " " + (c.note || ""); }).join(" ") : "")],
+      ["본문", 1, at]
+    ];
+  }
+  function searchPage() {
+    ENTRIES.forEach(loadArticle);
+    var withArt = ENTRIES.filter(function (a) { return a.article; });
+    var loading = withArt.filter(function (a) { var st = S.articles[a.id]; return !st || st.state === "loading"; }).length;
+    var q = (S.q || "").trim().toLowerCase(), toks = q.split(/\s+/).filter(Boolean);
+    var hits = [];
+    if (toks.length) {
+      ENTRIES.forEach(function (a) {
+        var fs = searchFields(a), score = 0, ok = true, where = {};
+        toks.forEach(function (tk) {
+          var f = false;
+          fs.forEach(function (x) { if (x[2] && String(x[2]).toLowerCase().indexOf(tk) >= 0) { f = true; score += x[1]; where[x[0]] = 1; } });
+          if (!f) ok = false;
+        });
+        if (ok) hits.push({ a: a, score: score, where: Object.keys(where), fs: fs });
+      });
+      hits.sort(function (x, y) { return y.score - x.score || String(y.a.date || "").localeCompare(String(x.a.date || "")); });
+    }
+    var rc = { ALL: hits.length }; ORDER.forEach(function (k) { rc[k] = hits.filter(function (x) { return roomOf(x.a) === k; }).length; });
+    var room = S.sRoom || "ALL", shown = hits.filter(function (x) { return room === "ALL" || roomOf(x.a) === room; });
+    var tagCount = {}; ENTRIES.forEach(function (a) { topicsOf(a).concat(a.tags || []).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
+    var pop = Object.keys(tagCount).sort(function (x, y) { return tagCount[y] - tagCount[x] || x.localeCompare(y); }).slice(0, 14);
+    function row(x) {
+      var a = x.a, r = roomOf(a), sn = null, sub = a.conclusion || a.subtitle || a.body || "";
+      [4, 5, 6, 3, 2].forEach(function (i) { if (!sn && x.fs[i][2]) { var t = snippet(String(x.fs[i][2]), toks); if (t) sn = t; } });
+      return h("a", { class: "frow", href: hrefFor(a) },
+        h("div", { class: "fm" },
+          h("span", { class: "l" }, h("span", { class: "badge", text: ROOMS[r].cat }), isNew(a) ? h("span", { class: "new", text: "NEW" }) : null),
+          h("span", { class: "t-meta", text: fmtDate(a.date) })),
+        h("p", { class: "ft" }, hl(a.title, toks)),
+        sn ? h("p", { class: "snip" }, hl(sn, toks)) : (sub ? h("p", { class: "fs", text: sub }) : null),
+        h("span", { class: "where", text: "일치: " + x.where.join(" · ") }));
+    }
+    return h("div", null,
+      h("section", { class: "page-head" },
+        h("p", { class: "t-cat", text: "SEARCH · " + ENTRIES.length + " ENTRIES" }),
+        h("h1", { class: "t-page", text: "통합 검색" }),
+        h("p", { text: "제목, 요약, 태그, 수치·차트 이름, 글 본문까지 한 번에 찾아요. 띄어쓰기로 여러 단어를 넣으면 모두 들어간 자료만 나와요." })),
+      h("section", { class: "sheet" },
+        h("div", { class: "tools" },
+          field("q", { class: "search", type: "search", placeholder: "예) 코너킥, 수비 전환, 성숙도", "aria-label": "통합 검색", autocomplete: "off" }),
+          toks.length ? h("div", { class: "chips", role: "group", "aria-label": "자료실 필터" },
+            [["ALL", "전체"]].concat(ORDER.map(function (k) { return [k, ROOMS[k].short]; })).map(function (c) {
+              return h("button", { class: "chip" + (room === c[0] ? " on" : ""), type: "button", "aria-pressed": room === c[0] ? "true" : "false", onclick: function () { S.sRoom = c[0]; sched(); } }, c[1], h("span", { class: "n", text: String(rc[c[0]]) }));
+            })) : null),
+        loading ? h("p", { class: "t-meta", text: "글 본문을 불러오는 중… (" + (withArt.length - loading) + "/" + withArt.length + ")" }) : null,
+        toks.length ? [
+          h("div", { class: "count-line" }, h("span", { class: "t-meta", text: shown.length + " RESULTS" }),
+            h("button", { class: "link", type: "button", text: "검색어 지우기", onclick: function () { S.q = ""; S.drafts.q = ""; S.sRoom = "ALL"; sched(); } })),
+          shown.length ? h("div", { class: "feed" }, shown.map(row)) :
+            h("div", { class: "empty" }, h("strong", { text: "찾는 자료가 없어요" }), h("span", { text: "다른 단어로 검색하거나, 단어 수를 줄여 보세요." }))
+        ] : h("div", { class: "sugg" },
+          h("span", { class: "t-meta", text: "많이 쓰는 태그" }),
+          h("div", { class: "chips" }, pop.map(function (t) { return h("button", { class: "chip", type: "button", text: "#" + t, onclick: function () { S.q = t; S.drafts.q = t; sched(); } }); })),
+          h("span", { class: "t-meta", text: "최근 자료" }),
+          h("div", { class: "feed" }, ENTRIES.slice(0, 5).map(feedRow)))));
+  }
   function home(likeBy, cmtBy) {
     var cfg = siteCfg(), counts = { analysis: 0, research: 0, data: 0, insight: 0 };
     ENTRIES.forEach(function (a) { counts[roomOf(a)]++; });
@@ -540,6 +654,7 @@ img { max-width: 100%; }
         h("p", { class: "t-cat", text: cfg.eyebrow }),
         h("h1", { class: "t-hero", text: cfg.headline }),
         h("p", { class: "lead", text: cfg.lead }),
+        homeSearch(),
         h("div", { class: "hero-stats" },
           h("span", { class: "t-meta", text: ENTRIES.length + " ENTRIES" }),
           last ? h("span", { class: "t-meta", text: "LAST UPDATE " + last }) : null)),
@@ -1013,7 +1128,7 @@ img { max-width: 100%; }
     document.title = cur ? cur.title + " · YOUTH PITCH LAB" : "YOUTH PITCH LAB";
     app.replaceChildren.apply(app, [
       nav(),
-      S.route === "home" ? home(likeBy, cmtBy) : S.article ? (S.route === "data" ? dataDetail(S.article) : S.route === "insight" ? insightDetail(S.article) : articlePage(S.article)) : roomPage(S.route, likeBy, cmtBy),
+      S.route === "home" ? home(likeBy, cmtBy) : S.route === "search" ? searchPage() : S.article ? (S.route === "data" ? dataDetail(S.article) : S.route === "insight" ? insightDetail(S.article) : articlePage(S.article)) : roomPage(S.route, likeBy, cmtBy),
       h("p", { class: "foot t-meta", text: "© YOUTH PITCH LAB" })
     ]);
     $("#layer").replaceChildren.apply($("#layer"), [
@@ -1022,6 +1137,7 @@ img { max-width: 100%; }
         h("img", { src: imgSrc(S.lightbox.id), alt: S.lightbox.alt }),
         h("button", { class: "x", type: "button", "aria-label": "닫기", text: "×" })) : null
     ].filter(Boolean));
+    if (S.route === "search" && S.sfocus) { S.sfocus = false; var sq = document.querySelector('[data-key="q"]'); if (sq) sq.focus({ preventScroll: true }); }
     if (S.focusKey) {
       var el = document.querySelector('[data-key="' + S.focusKey.replace(/"/g, '\\"') + '"]');
       if (el) { el.focus({ preventScroll: true }); if (S.sel && el.setSelectionRange) { try { el.setSelectionRange(S.sel[0], S.sel[1]); } catch (e) {} } }
@@ -1033,11 +1149,11 @@ img { max-width: 100%; }
   function readRoute() {
     var t = (location.hash || "").replace("#", "");
     var parts = t.split("/");
-    var next = ORDER.indexOf(parts[0]) >= 0 ? parts[0] : "home";
+    var next = ORDER.indexOf(parts[0]) >= 0 ? parts[0] : parts[0] === "search" ? "search" : "home";
     var art = null;
-    if (next !== "home" && parts[1]) { try { art = decodeURIComponent(parts[1]); } catch (e) { art = parts[1]; } }
+    if (next !== "home" && next !== "search" && parts[1]) { try { art = decodeURIComponent(parts[1]); } catch (e) { art = parts[1]; } }
     if (art !== S.article) { S.article = art; window.scrollTo(0, 0); }
-    if (next !== S.route) { S.route = next; S.tag = null; S.q = ""; S.cat = "ALL"; S.fType = S.fStatus = S.fTopic = ""; S.drafts.q = ""; window.scrollTo(0, 0); }
+    if (next !== S.route) { S.route = next; S.tag = null; S.q = S.carryQ || ""; S.cat = "ALL"; S.fType = S.fStatus = S.fTopic = ""; S.drafts.q = S.q; S.sRoom = "ALL"; S.sfocus = next === "search" && !S.q; S.carryQ = ""; window.scrollTo(0, 0); }
     sched();
   }
   window.addEventListener("hashchange", readRoute);
