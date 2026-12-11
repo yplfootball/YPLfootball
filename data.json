@@ -261,7 +261,13 @@
           "note": "수비 전환 143골 기준(아래 85건, 위 58건)."
         }
       ],
-      "article": "posts/202612-mid-goal-analysis.md"
+      "article": "posts/202612-mid-goal-analysis.md",
+      "age": "U-15",
+      "season": "2026",
+      "competition": [
+        "금석배",
+        "왕중왕전"
+      ]
     },
     {
       "id": "202612-mid-goal-analysis",
@@ -436,7 +442,12 @@
           "note": "세트피스 101골(18%). 페널티킥을 빼면 76골(13.6%)이에요."
         }
       ],
-      "article": "posts/202612-elem-kumseok-560goals.md"
+      "article": "posts/202612-elem-kumseok-560goals.md",
+      "age": "U-12",
+      "season": "2026",
+      "competition": [
+        "금석배"
+      ]
     },
     {
       "id": "202611-elementary-goals",
