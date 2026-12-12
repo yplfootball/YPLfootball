@@ -1143,6 +1143,101 @@
       "body": "상대 연령 효과는 기준일을 바꿔도 사라지지 않고 이득이 옮겨 갈 뿐이라는 ECNL 소식. 조숙을 재능으로 착각하지 않기, 생물학적 성숙도 고려, 일찍 포지션 고정 피하기 등을 제안한다. 수치와 한계 설명이 없는 소식 기사다.",
       "date": "2026-12-13",
       "article": "posts/202612-ecnl-relative-age-effect.md"
+    },
+    {
+      "id": "202612-fifa11-kids-meta",
+      "room": "research",
+      "title": "Effects of the FIFA11+ Kids Program on Injury Prevention in Children",
+      "category": "부상 예방",
+      "topics": [
+        "FIFA 11+ Kids",
+        "워밍업",
+        "메타분석"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Yang et al., IJERPH, 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9566496/",
+      "subtitle": "7~14세 10,565명, 6개 연구 메타분석: 전체 부상 RR 0.52",
+      "body": "FIFA 11+ Kids 워밍업을 한 아동은 일반 워밍업보다 전체 부상 위험이 낮았다(RR 0.52, 0.44–0.62). 심한 부상 RR 0.33, 무릎 0.45, 발목 0.56. 눈가림이 불가능해 근거 수준은 중간~낮음이고 본문 수치에 일부 불일치가 있다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-fifa11-kids-meta.md"
+    },
+    {
+      "id": "202612-ssg-coaches-practice",
+      "room": "research",
+      "title": "Contemporary practices of Portuguese and Brazilian soccer coaches in designing and applying small-sided games",
+      "category": "훈련 설계",
+      "topics": [
+        "소규모 게임",
+        "지도자 설문",
+        "훈련 빈도"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Clemente et al., Biology of Sport, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10955727",
+      "subtitle": "지도자 187명 설문: SSG는 주 2~3회, 16~30분",
+      "body": "포르투갈·브라질 남성 지도자 187명 설문. SSG를 주 2~3회, 약 16~30분 쓰고 주로 유산소·기술·전술 목적이었다. 자기 보고식 설문이라 효과가 입증된 것은 아니며 논문 안에 인원수·문항 수 불일치가 있다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-ssg-coaches-practice.md"
+    },
+    {
+      "id": "202612-academy-gk-demands",
+      "room": "research",
+      "title": "The technical and tactical demands and capabilities of six English Category 1 academy goalkeepers: A case study",
+      "category": "골키퍼",
+      "topics": [
+        "골키퍼",
+        "연령별 요구",
+        "공 소유 시 행동"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Scholefield & Fitzpatrick, IJSSC, 2025",
+      "url": "https://repository.lboro.ac.uk/articles/journal_contribution/The_technical_and_tactical_demands_and_capabilities_of_six_English_Category_1_academy_goalkeepers_A_case_study/30510941",
+      "subtitle": "아카데미 GK 6명 71경기: 나이가 올라갈수록 발 플레이 비중 증가",
+      "body": "U13 69.8%, U15 78.2%, U18 85.3%로 공 소유 시 행동 비중이 커졌다. 공 없을 때 행동 빈도는 연령 차이가 없었다. 초록 기준 요약이며 표본이 연령당 2명으로 매우 작다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-academy-gk-demands.md"
+    },
+    {
+      "id": "202612-gk-selection-experts",
+      "room": "research",
+      "title": "Criteria for the selection and development of academy soccer goalkeepers: Experts opinion",
+      "category": "골키퍼",
+      "topics": [
+        "골키퍼",
+        "선발",
+        "전문가 인터뷰"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Perez-Arroniz et al., IJSSC, 2025",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/27384/",
+      "subtitle": "프로 GK 코치 14명 인터뷰: 정답은 하나가 아니다",
+      "body": "골키퍼 코치 14명의 인터뷰 분석. 체격·협응·정서 특성 고려, 경기 요구에 맞춘 주기화, 개인별 지속 조정을 제안한다. 전문가 의견이며 출판사 요약 기준이다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-gk-selection-experts.md"
+    },
+    {
+      "id": "202612-ussoccer-coaching-approach",
+      "room": "research",
+      "title": "An effective coaching approach",
+      "category": "지도 철학",
+      "topics": [
+        "지도 방식",
+        "경기 기반 학습",
+        "재미"
+      ],
+      "type": "아티클",
+      "status": "요약됨",
+      "source": "U.S. Soccer Coaching Education",
+      "url": "https://www.ussoccer.com/us-way/player-development/environment/coaching-approach",
+      "subtitle": "경기 같은 훈련, 선수 이해, 실수를 배움으로, 재미 우선",
+      "body": "미국축구협회 지도자 교육 페이지. 경기 기반 학습, 선수 개인 이해, 자유와 지원의 균형, 실수 허용 환경, 재미를 강조한다. 수치 없는 지도 철학 안내다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-ussoccer-coaching-approach.md"
     }
   ]
 }
