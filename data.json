@@ -47,6 +47,44 @@
   },
   "entries": [
     {
+      "id": "202612-weekly-load-microcycle",
+      "room": "research",
+      "title": "The Effect of Weekly Training Load across a Competitive Microcycle on Contextual Variables in Professional Soccer",
+      "category": "훈련 설계",
+      "topics": [
+        "주기화",
+        "주간 훈련부하",
+        "GPS"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Chena et al., International Journal of Environmental Research and Public Health, 2021",
+      "url": "https://doi.org/10.3390/ijerph18105091",
+      "subtitle": "경기 4일·3일 전 강하게, 2일 전 크게 줄이는 주중 곡선",
+      "body": "스페인 프로팀 22명의 30주를 GPS로 분석했다. 경기 4일·3일 전 부하가 가장 높고 2일 전에 가장 낮았으며, 모든 훈련일에서 강도가 양보다 높았다. 상대가 강한 주에는 주간 누적 부하가 오히려 낮았고, 저자들은 특정 주만 세게 훈련하는 건 좋은 전략이 아닐 수 있다고 본다. 성인 프로 한 팀의 관찰 연구라 유소년에 그대로 적용할 수 없다.",
+      "date": "2026-12-12",
+      "article": "posts/202612-weekly-load-microcycle.md"
+    },
+    {
+      "id": "202612-nfor-youth-academy",
+      "room": "research",
+      "title": "Prevalence of non-functional overreaching in elite male and female youth academy football players",
+      "category": "성장·훈련",
+      "topics": [
+        "오버리칭",
+        "회복",
+        "수면"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Williams et al., Science and Medicine in Football, 2017",
+      "url": "https://doi.org/10.1080/24733938.2017.1336282",
+      "subtitle": "유소년 선수 약 19%가 훈련을 하는데도 성적이 떨어지는 시기를 겪었다",
+      "body": "영국·스페인 아카데미 12~17세 242명 설문. 약 19%가 비기능적 오버리칭(NFOR)을 겪었고 남자 27%, 여자 9%였다. 한 번 겪은 선수 중 남자 60%, 여자 33%가 반복해서 겪었다. 훈련 시간은 NFOR를 가르지 못했고, 피로·수면 부족·식욕 저하·기분·코치 압박 인식이 함께 나타났다. 자기보고 설문이고 5개 아카데미 자료라는 한계가 있다.",
+      "date": "2026-12-12",
+      "article": "posts/202612-nfor-youth-academy.md"
+    },
+    {
       "id": "202612-insight-mid-goals",
       "room": "insight",
       "title": "중등 실점 396골, 현장에서 이렇게 활용하세요",
