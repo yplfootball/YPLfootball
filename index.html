@@ -117,6 +117,7 @@ mark { background: rgba(184, 216, 192, .28); color: var(--ink); border-radius: 3
 
 /* data center */
 .dwrap { display: grid; gap: 8px; min-width: 0; }
+a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 .cmpbtn { justify-self: start; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
 .cmpbtn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .dfilters { display: grid; gap: 10px; }
@@ -1056,6 +1057,9 @@ img { max-width: 100%; }
       var hay = [a.title, a.subtitle, a.category, a.source, ageOf(a), seasonOf(a), compsOf(a).join(" "), topicsOf(a).join(" "), [].concat(a.tags || []).join(" ")].join(" ").toLowerCase();
       return q.split(/\s+/).every(function (t) { return hay.indexOf(t) >= 0; });
     });
+    var presets = [].concat(((DATA.site || {}).comparePresets) || []).filter(function (pr) {
+      return pr && pr.label && Array.isArray(pr.ids) && pr.ids.length >= 2 && pr.ids.every(function (id) { return all.some(function (a) { return a.id === id; }); });
+    });
     var narrowed = !!(S.fAge || S.fSeason || S.fComp || q);
     function ageCount(g) { return all.filter(function (a) { return ageOf(a) === g; }).length; }
     var tags = []; all.forEach(function (a) { topicsOf(a).forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); }); });
@@ -1077,6 +1081,9 @@ img { max-width: 100%; }
             seasons.length ? sel("시즌 (연도)", seasons, S.fSeason, function (v) { S.fSeason = v; }) : null,
             comps.length ? sel("대회", comps, S.fComp, function (v) { S.fComp = v; }) : null,
             h("a", { class: "read-link", href: "#data/compare:", text: "비교 화면 열기 →" })),
+          presets.length ? h("div", { class: "drow", role: "group", "aria-label": "바로 비교" },
+            h("span", { class: "t-meta", text: "VS" }),
+            presets.map(function (pr) { return h("a", { class: "chip", href: "#data/compare:" + pr.ids.map(encodeURIComponent).join(","), text: pr.label }); })) : null,
           tags.length ? h("div", { class: "chips", role: "group", "aria-label": "태그" }, tags.slice(0, 12).map(function (t) { return h("button", { class: "chip", type: "button", text: "#" + t, onclick: function () { S.q = t; S.drafts.q = t; sched(); } }); })) : null) : null,
         all.length ? h("div", { class: "count-line" }, h("span", { class: "t-meta", text: list.length + " / " + all.length }),
           narrowed ? h("button", { class: "link", type: "button", text: "필터 지우기", onclick: function () { S.fAge = S.fSeason = S.fComp = ""; S.q = ""; S.drafts.q = ""; sched(); } }) : null) : null,
