@@ -47,6 +47,43 @@
   },
   "entries": [
     {
+      "id": "202612-tactical-periodization-mourinho",
+      "room": "research",
+      "title": "Tactical Periodization: Mourinho's Best-Kept Secret?",
+      "category": "훈련 설계",
+      "topics": [
+        "전술 주기화",
+        "게임 모델",
+        "주간 훈련구성"
+      ],
+      "type": "아티클",
+      "status": "요약됨",
+      "source": "Delgado-Bordonau & Mendez-Villanueva, Soccer Journal, 2012",
+      "subtitle": "전술 주기화의 개념과 훈련 원칙, 표준 주간 패턴",
+      "body": "체력·기술·전술을 따로 훈련하지 않고 게임 모델과 경기의 네 순간을 모든 훈련에 담는 전술 주기화를 소개하는 실무자 해설. 특이성, 수평 교대(같은 체력 요소를 이틀 연속 요구하지 않음), 복합 점진, 경기력 안정화 같은 원칙과 일요일 경기 기준 주간 패턴을 정리한다. 실험 논문이 아니라 효과를 검증한 자료는 아니다.",
+      "date": "2026-12-12",
+      "article": "posts/202612-tactical-periodization-mourinho.md"
+    },
+    {
+      "id": "202612-yoyo-tactical-periodization-u18",
+      "room": "research",
+      "title": "Training through tactical periodization, an important benchmark for developing the specific endurance of junior football players",
+      "category": "훈련 설계",
+      "topics": [
+        "전술 주기화",
+        "지구력",
+        "소규모 게임"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Barbu et al., Journal of Sport and Kinetic Movement, 2025",
+      "url": "https://doi.org/10.52846/46.2025.1.20",
+      "subtitle": "U18 엘리트팀 22명, 한 시즌 Yo-Yo 거리 평균 +130m",
+      "body": "루마니아 U18 엘리트팀 22명이 전술 주기화 틀(경기 상황 중심 게임, 심박수 기반 강도 조절)로 한 시즌 훈련한 뒤 Yo-Yo 거리가 평균 995m에서 1,125m(약 13%)로 늘었다. 비교 집단이 없고 성장·성숙 효과를 분리하지 못해 훈련 방식의 효과로 단정하기 어렵다. 22명 한 팀 자료이고 VO2max는 거리로 계산한 추정값이다.",
+      "date": "2026-12-12",
+      "article": "posts/202612-yoyo-tactical-periodization-u18.md"
+    },
+    {
       "id": "202612-weekly-load-microcycle",
       "room": "research",
       "title": "The Effect of Weekly Training Load across a Competitive Microcycle on Contextual Variables in Professional Soccer",
