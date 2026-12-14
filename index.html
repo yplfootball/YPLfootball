@@ -291,6 +291,15 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 .figs { display: grid; gap: 14px; }
 .fig { margin: 0; background: var(--bg); border-radius: 18px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
 .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.vids { display: grid; gap: 14px; }
+.vid { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.vid .vbox { position: relative; background: #000; border-radius: 18px; overflow: hidden; }
+.vid video { display: block; width: 100%; max-height: 72vh; background: #000; }
+.vid .vbox.yt { aspect-ratio: 16 / 9; }
+.vid .vbox.short { aspect-ratio: 9 / 16; max-width: min(100%, 360px); margin: 0 auto; }
+.vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid figcaption { color: var(--muted); font-size: 13px; }
+.prose .vid { margin: 1.2em 0; }
 .fig figcaption { display: grid; gap: 2px; }
 .fig .cn { font-size: 13px; color: var(--muted); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
@@ -718,6 +727,7 @@ img { max-width: 100%; }
       if (m[2] != null) out.push(h("strong", { text: m[2] }));
       else if (m[3] != null) out.push(h("em", { text: m[3] }));
       else if (m[4] != null) out.push(h("code", { text: m[4] }));
+      else if (m[6] != null && (ytId(m[6]) || isVideoFile(m[6]))) { var vn = videoNode({ url: m[6], title: m[5] }, ""); if (vn) out.push(vn); }
       else if (m[6] != null) { var src = resolveSrc(base, m[6]); if (src) out.push(h("img", { src: src, alt: m[5], loading: "lazy" })); }
       else out.push(/^https?:\/\//i.test(m[8]) ? h("a", { href: m[8], target: "_blank", rel: "noopener noreferrer", text: m[7] }) : m[7]);
       last = re.lastIndex;
@@ -811,6 +821,38 @@ img { max-width: 100%; }
     if (a.props && typeof a.props === "object") Object.keys(a.props).forEach(function (k) { add(k, String(a.props[k]), "text"); });
     return rows;
   }
+  /* ---------- video ---------- */
+  function ytId(u) {
+    var m = String(u || "").match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+    return m ? { id: m[1], short: /\/shorts\//.test(u) } : null;
+  }
+  function isVideoFile(u) { return /^(https:\/\/|[\w\-.\/]+$)/.test(u) && /\.(mp4|webm|mov|m4v)(\?[^\s]*)?$/i.test(u); }
+  function videoNode(v, base) {
+    var url = typeof v === "string" ? v : (v && v.url) || "", title = v && typeof v === "object" ? v.title || "" : "";
+    var poster = v && typeof v === "object" && v.poster ? imgSrc(v.poster) : "";
+    url = String(url || "").trim(); if (!url) return null;
+    var yt = ytId(url), box;
+    if (yt) {
+      box = h("div", { class: "vbox yt" + (yt.short ? " short" : "") },
+        h("iframe", { src: "https://www.youtube-nocookie.com/embed/" + yt.id + "?rel=0", title: title || "영상", loading: "lazy", allowfullscreen: "true",
+          allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen", referrerpolicy: "strict-origin-when-cross-origin" }));
+    } else if (isVideoFile(url)) {
+      var src = /^https:\/\//.test(url) ? url : (base || "") + url.replace(/^\//, "");
+      var vd = h("video", { controls: "true", playsinline: "true", preload: "metadata", src: src });
+      if (poster) vd.setAttribute("poster", poster);
+      vd.addEventListener("error", function () { box.replaceWith(h("div", { class: "note", text: "영상을 불러오지 못했어요. 파일 경로를 확인해주세요: " + url })); });
+      box = h("div", { class: "vbox" }, vd);
+    } else if (safeUrl(url)) {
+      return h("a", { class: "read-link", href: url, target: "_blank", rel: "noopener noreferrer", text: (title || "영상 보기") + " ↗" });
+    } else return null;
+    return h("figure", { class: "vid" }, box, title ? h("figcaption", { text: title }) : null);
+  }
+  function videosOf(a) { return [].concat(a.videos || [], a.video || []); }
+  function videoSection(a) {
+    var nodes = videosOf(a).map(function (v) { return videoNode(v, ""); }).filter(Boolean);
+    return nodes.length ? h("section", { class: "vids", "aria-label": "영상" }, nodes) : null;
+  }
+
   function articlePage(id) {
     var a = ENTRIES.filter(function (x) { return x.id === id; })[0];
     var room = S.route;
@@ -840,6 +882,7 @@ img { max-width: 100%; }
         return h("div", { class: "prop" }, h("dt", { text: r[0] }), h("dd", null, v));
       })),
       h("section", { class: "sheet" },
+        videoSection(a),
         imgs.length ? h("div", { class: "shots", role: "group", "aria-label": "차트와 그림" }, imgs.map(function (iid, i) {
           return h("button", { type: "button", "aria-label": "크게 보기", onclick: function () { S.lightbox = { id: iid, alt: a.title }; sched(); } },
             h("img", { src: imgSrc(iid), alt: a.title + " " + (i + 1), loading: "lazy" }));
@@ -1192,6 +1235,7 @@ img { max-width: 100%; }
         return h("div", { class: "stat" }, h("b", { text: String(x.value) }), h("span", { class: "l", text: x.label || "" }), x.note ? h("span", { class: "n", text: x.note }) : null);
       })) : null,
       h("a", { class: "read-link", href: "#data/compare:" + encodeURIComponent(a.id), text: "다른 자료와 비교하기 →" }),
+      videoSection(a),
       charts.length ? h("section", { class: "figs", "aria-label": "차트" }, charts.map(chartFigure).filter(Boolean)) : null,
       bodyNode ? h("section", { class: "sheet" }, h("div", { class: "sec-head" }, h("h2", { class: "t-sub", text: "DATA DETAIL" }), h("span", { class: "t-meta", text: "상세 설명" })), bodyNode) : null);
   }
@@ -1231,6 +1275,7 @@ img { max-width: 100%; }
         a.date ? h("span", { class: "t-meta", text: fmtDate(a.date) }) : null,
         [].concat(a.audience || []).map(pill), topicsOf(a).map(pill)),
       a.conclusion ? h("div", { class: "concl" }, h("span", { class: "t-meta", text: "한 줄 결론" }), h("p", { text: a.conclusion })) : null,
+      videoSection(a),
       bodyNode ? h("section", { class: "sheet" }, bodyNode) : null,
       rel.length ? h("section", { class: "sheet" },
         h("div", { class: "sec-head" }, h("h2", { class: "t-sub", text: "근거 자료" }), h("span", { class: "t-meta", text: rel.length + " LINKED" })),
