@@ -1238,6 +1238,140 @@
       "body": "미국축구협회 지도자 교육 페이지. 경기 기반 학습, 선수 개인 이해, 자유와 지원의 균형, 실수 허용 환경, 재미를 강조한다. 수치 없는 지도 철학 안내다.",
       "date": "2026-12-13",
       "article": "posts/202612-ussoccer-coaching-approach.md"
+    },
+    {
+      "id": "202612-fifa-u17-gk-distribution",
+      "room": "research",
+      "title": "Short goal kicks by outfielders and long passes",
+      "category": "골키퍼",
+      "topics": [
+        "골키퍼",
+        "골킥",
+        "빌드업",
+        "배급"
+      ],
+      "type": "아티클",
+      "status": "요약됨",
+      "source": "FIFA Training Centre TSG, 2025 (U-17 월드컵)",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fu17wc/2025/short-goal-kicks-by-outfielders-and-long-passes.php",
+      "subtitle": "2025 U-17 월드컵: 짧은 골킥 17%→39%, 골키퍼 배급 판단 기준",
+      "body": "2025 FIFA U-17 월드컵에서 짧게 찬 골킥이 2023년 17%에서 39%로 늘었다. 골키퍼가 필드 선수 패스를 받은 뒤 다음 패스의 54%가 롱, 골킥 직접 시에는 45%가 롱이었다. 패스 선택 판단 기준을 제시하지만 표본 수·거리 기준이 없고 근거 대부분이 소수 영상이다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-fifa-u17-gk-distribution.md"
+    },
+    {
+      "id": "202612-fifa-u17-long-throwins",
+      "room": "research",
+      "title": "Long throw-ins direct to the penalty area",
+      "category": "세트피스",
+      "topics": [
+        "롱스로인",
+        "세트피스 수비",
+        "U-17 월드컵"
+      ],
+      "type": "아티클",
+      "status": "요약됨",
+      "source": "FIFA Training Centre TSG, 2025 (U-17 월드컵)",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fu17wc/2025/long-throw-ins-direct-to-the-penalty-area.php",
+      "subtitle": "공격 지역 스로인의 19%가 박스로 직접 (2023년 6%)",
+      "body": "2025 U-17 월드컵에서 상대 진영 위쪽 스로인의 19%가 페널티 에어리어로 직접 던져졌고 48개 팀 중 37개 팀이 사용했다. 오프사이드가 없어 수비 조직 훈련이 필요하다고 한다. 거리 기준 정의가 없고 일부 수치는 2경기 표본이며 같은 대회 다른 기사와 비율이 다르다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-fifa-u17-long-throwins.md"
+    },
+    {
+      "id": "202612-fifa-u17-group-stage-review",
+      "room": "research",
+      "title": "Group Stage Review: Conversion rates, distance covered and throw-ins",
+      "category": "대회 분석",
+      "topics": [
+        "U-17 월드컵",
+        "경기 양상",
+        "교체 선수"
+      ],
+      "type": "아티클",
+      "status": "요약됨",
+      "source": "FIFA Training Centre, 2025 (U-17 월드컵)",
+      "url": "https://www.fifatrainingcentre.com/en/game/tournaments/fu17wc/2025/group-stage-review.php",
+      "subtitle": "조별리그 72경기: 득점 3.5골 동일, 이동 거리와 스프린트 증가",
+      "body": "2025 U-17 월드컵 조별리그를 2023년과 비교. 경기당 3.5골은 같았고 이동 거리 122→129km, 스프린트 7.3→8.3km, 초반과 후반 시작 득점 증가, 교체 선수 득점 관여 67회. 지표 정의가 불분명하고 일부 수치가 서로 다르며 통계 검정이 없다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-fifa-u17-group-stage-review.md"
+    },
+    {
+      "id": "202612-biobanding-talent-review",
+      "room": "research",
+      "title": "The Effect of Bio-Banding On Talent Identification in Youth Soccer: A Systematic Review",
+      "category": "선수 육성",
+      "topics": [
+        "바이오 밴딩",
+        "성숙도",
+        "재능 발굴"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Han et al., JSSM, 2026",
+      "url": "https://www.jssm.org/jssm-25-446.xml-abst",
+      "subtitle": "13개 연구 861명: 보조적 방법이지만 선발·장기 육성 증거는 부족",
+      "body": "성숙도 기준으로 선수를 묶는 바이오 밴딩 13개 연구(861명)를 종합했다. 경기 환경과 선수 행동이 바뀔 수 있고 기술 지표는 대체로 유리했으나 연구마다 방향과 크기가 달랐다. 선발 정확도와 장기 효과는 확인되지 않았다. 초록 기준 요약이다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-biobanding-talent-review.md"
+    },
+    {
+      "id": "202612-parent-sideline-behaviour",
+      "room": "research",
+      "title": "Monkey see, monkey do? Exploring parent-athlete behaviours from youth athletes' perspective",
+      "category": "학부모",
+      "topics": [
+        "학부모 응원",
+        "친사회적 행동",
+        "스포츠맨십"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "McCabe et al., Frontiers in Sports and Active Living, 2024",
+      "url": "https://frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2023.1292812/full",
+      "subtitle": "12~17세 67명: 부모의 긍정·부정 행동과 선수 행동의 관계",
+      "body": "호주 12~17세 단체 종목 선수 67명 설문에서 부모의 긍정적 행동은 친사회적 행동과, 부정적 행동은 반사회적 행동과 관련됐다. 횡단 설문이라 인과를 알 수 없고 표본이 작으며 축구 전용이 아니다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-parent-sideline-behaviour.md"
+    },
+    {
+      "id": "202612-elite-adolescent-sleep-nutrition",
+      "room": "research",
+      "title": "The Sleep, Recovery, and Nutrition Characteristics of Elite Adolescent Athletes",
+      "category": "회복·영양",
+      "topics": [
+        "수면",
+        "영양 지식",
+        "회복"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Mason et al., Sports, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11860358",
+      "subtitle": "엘리트 청소년 51명: 수면은 대체로 양호, 영양 지식은 약 40%",
+      "body": "엘리트 청소년 팀 종목 선수 51명 조사에서 영양 지식은 평균 40.3%로 낮았고 63%가 좋은 수면, 37%가 나쁜 수면이었다. 자기 보고 설문이며 축구 전용이 아니고 표본이 작다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-elite-adolescent-sleep-nutrition.md"
+    },
+    {
+      "id": "202612-pitch-size-ssg-meta",
+      "room": "research",
+      "title": "Effects of pitch size on soccer players' responses during small-sided games: a meta-analytical comparison",
+      "category": "훈련 설계",
+      "topics": [
+        "경기장 크기",
+        "소규모 게임",
+        "훈련 강도"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Clemente et al., Biology of Sport, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806761/",
+      "subtitle": "42개 연구 메타분석: 넓은 경기장은 이동 거리와 고강도 달리기 증가",
+      "body": "소규모 게임에서 경기장이 넓으면 이동 거리(ES 1.95), 고속 달리기(1.20), 심박, RPE가 더 높았고 가속·감속, 패스, 드리블은 차이가 없었다. 연구 간 이질성이 크고 심박에 출판 편향이 의심된다.",
+      "date": "2026-12-13",
+      "article": "posts/202612-pitch-size-ssg-meta.md"
     }
   ]
 }
