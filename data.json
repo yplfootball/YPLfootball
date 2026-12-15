@@ -1372,6 +1372,44 @@
       "body": "소규모 게임에서 경기장이 넓으면 이동 거리(ES 1.95), 고속 달리기(1.20), 심박, RPE가 더 높았고 가속·감속, 패스, 드리블은 차이가 없었다. 연구 간 이질성이 크고 심박에 출판 편향이 의심된다.",
       "date": "2026-12-13",
       "article": "posts/202612-pitch-size-ssg-meta.md"
+    },
+    {
+      "id": "202612-u17-gk-tpattern",
+      "room": "research",
+      "title": "T-pattern analysis of offensive and defensive actions of youth football goalkeepers",
+      "category": "골키퍼",
+      "topics": [
+        "골키퍼",
+        "T-패턴",
+        "공수 행동"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Santos et al., 2022",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9481354/",
+      "subtitle": "U-17 골키퍼 3명 30경기: 골 방어·나와서 처리·세트피스, 재개 후 배급",
+      "body": "U-17 골키퍼 3명의 공식 30경기를 T-패턴으로 분석했다. 수비는 골 방어 16회, 나와서 처리 14회, 세트피스 13회 순이었고 공격은 골킥 등 재개에서 시작하는 경우가 많았다. 3명 표본이며 본문 안 일부 숫자가 서로 맞지 않는다.",
+      "date": "2026-12-15",
+      "article": "posts/202612-u17-gk-tpattern.md"
+    },
+    {
+      "id": "202612-soccer-energy-nutrition-review",
+      "room": "research",
+      "title": "Energy Requirements and Nutritional Strategies for Male Soccer Players: A Review and Suggestions for Practice",
+      "category": "영양",
+      "topics": [
+        "영양",
+        "탄수화물 주기화",
+        "에너지 소비"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Hulton et al., Nutrients, 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8838370/",
+      "subtitle": "남자 축구 선수 에너지 소비와 경기 전·중·후 영양 전략 리뷰",
+      "body": "성인 남자 선수의 에너지 소비(하루 약 3,300~3,600kcal)와 섭취를 정리하고 경기 일정에 맞춘 탄수화물 주기화와 경기 전·중·후 전략을 제안한다. 성인 중심 서술형 리뷰이며 아카데미 전용 기준이 없어 U-12·U-15에 숫자를 그대로 쓸 수 없다. 본문 앞부분 기준 요약이다.",
+      "date": "2026-12-15",
+      "article": "posts/202612-soccer-energy-nutrition-review.md"
     }
   ]
 }
