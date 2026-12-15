@@ -1410,6 +1410,82 @@
       "body": "성인 남자 선수의 에너지 소비(하루 약 3,300~3,600kcal)와 섭취를 정리하고 경기 일정에 맞춘 탄수화물 주기화와 경기 전·중·후 전략을 제안한다. 성인 중심 서술형 리뷰이며 아카데미 전용 기준이 없어 U-12·U-15에 숫자를 그대로 쓸 수 없다. 본문 앞부분 기준 요약이다.",
       "date": "2026-12-15",
       "article": "posts/202612-soccer-energy-nutrition-review.md"
+    },
+    {
+      "id": "202612-playing-styles-game-model",
+      "room": "research",
+      "title": "From playing styles to game model: deconstructing the paradigm through analysts' perspective",
+      "category": "전력분석",
+      "topics": [
+        "전력분석",
+        "플레이 스타일",
+        "게임 모델"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Martín-Castellanos et al., Frontiers in Sports and Active Living, 2026",
+      "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2026.1825139/full",
+      "subtitle": "프로 분석관 18명 인터뷰: 스타일은 고정 분류가 아니라 상황에 따라 변한다",
+      "body": "스페인 프로 분석관 18명을 인터뷰해 직접 플레이, 점유 빌드업, 전환 세 스타일과 낮음·중간·높음 압박 블록의 틀을 제안한다. 상대와 점수 상황에 따라 스타일이 바뀐다는 점이 전력분석에 의미가 있다. 질적 연구이고 제안된 틀은 검증되지 않았다.",
+      "date": "2026-12-15",
+      "article": "posts/202612-playing-styles-game-model.md"
+    },
+    {
+      "id": "202612-analysts-conceded-chances",
+      "room": "research",
+      "title": "Perceptions of Football Analysts Goal-Scoring Opportunity Predictions: A Qualitative Case Study",
+      "category": "전력분석",
+      "topics": [
+        "전력분석",
+        "실점 분석",
+        "분석관"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Aguado-Méndez et al., 2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8450592",
+      "subtitle": "분석관 9명: 경기 분석은 필수, 실점 원인은 집중력·스타일·상대",
+      "body": "분석관 9명이 한 팀이 내준 득점 기회 예측 모델을 평가했다. 7명이 경기 분석을 필수로 봤고 해결책으로 경기 스타일 조정, 공 잃은 직후 압박, 점수 조건 훈련을 꼽았다. 표본이 작고 본문 수치에 불일치가 있으며 상대 전력분석 자체를 다룬 연구는 아니다.",
+      "date": "2026-12-15",
+      "article": "posts/202612-analysts-conceded-chances.md"
+    },
+    {
+      "id": "202612-teamstats-analysing-opponents",
+      "room": "research",
+      "title": "Analysing Opponents Using Accessible Metrics",
+      "category": "전력분석",
+      "topics": [
+        "전력분석",
+        "상대 분석",
+        "유소년 지도"
+      ],
+      "type": "아티클",
+      "status": "요약됨",
+      "source": "TeamStats (Pete Thompson), 2026",
+      "url": "https://www.teamstats.net/blog/analysing-opponents-using-accessible-metrics",
+      "subtitle": "15~20분 영상과 관찰로 하는 상대 분석, 3~5개 관찰을 2~3개 메시지로",
+      "body": "장비 없이 상대 경기 15~20분 관찰, 경기 중 보조 지도자 기록, 경기 후 3~5개 관찰 정리, 선수에게는 2~3개 핵심 메시지로 전달하는 방법을 소개한다. 근거 없는 경험 기반 조언이며 앱 홍보 성격이 있다.",
+      "date": "2026-12-15",
+      "article": "posts/202612-teamstats-analysing-opponents.md"
+    },
+    {
+      "id": "202612-pl2-styles-of-play",
+      "room": "research",
+      "title": "Styles of Play in Elite Development Soccer: Analysing and Identifying Attacking Styles of Play in the Premier League 2",
+      "category": "전력분석",
+      "topics": [
+        "공격 스타일",
+        "역습",
+        "PL2"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Smith, LJMU MPhil thesis, 2025",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/28575/7/2026SmithMPhil.pdf",
+      "subtitle": "PL2 40경기 8,249 공격: 역습이 득점 3.7%·슈팅 16.5%로 가장 효과적",
+      "body": "잉글랜드 U-21 리그 40경기의 공격 8,249개를 수동 코딩해 역습이 득점 3.7%, 슈팅 16.5%로 가장 효과적이고 정교한 점유는 1.24%, 7.8%였다고 보고한다. 학위논문이며 초록과 방법 앞부분만 확인했고 영상이 잘 보이는 경기 일부를 고른 표본이다.",
+      "date": "2026-12-15",
+      "article": "posts/202612-pl2-styles-of-play.md"
     }
   ]
 }
