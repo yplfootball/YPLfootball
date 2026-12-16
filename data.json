@@ -1486,6 +1486,44 @@
       "body": "잉글랜드 U-21 리그 40경기의 공격 8,249개를 수동 코딩해 역습이 득점 3.7%, 슈팅 16.5%로 가장 효과적이고 정교한 점유는 1.24%, 7.8%였다고 보고한다. 학위논문이며 초록과 방법 앞부분만 확인했고 영상이 잘 보이는 경기 일부를 고른 표본이다.",
       "date": "2026-12-15",
       "article": "posts/202612-pl2-styles-of-play.md"
+    },
+    {
+      "id": "202612-defending-crosses-elite",
+      "room": "research",
+      "title": "Defensive behaviour against crosses in elite football: Spatial constraints, crossing characteristics, and tactical defensive adaptations",
+      "category": "수비",
+      "topics": [
+        "크로스 수비",
+        "반대발 크로스",
+        "수비 방식"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Ispirlidis et al., JHSE, 2026",
+      "url": "https://www.jhse.es/index.php/jhse/article/download/defensive-adaptations-crosses-elite-football/289/18650",
+      "subtitle": "빅리그 60경기 1,428건: 반대발·높은 크로스에서 수비 실패율 높음",
+      "body": "빅리그 60경기 수비 장면 1,428건 분석. 11~5.5m 구역 반대발 크로스 실패율 31.3% 대 13.9%, 골라인 근처 높은 크로스 19.7% 대 땅볼 3.8%. 수비 방식 차이는 없었다. 다중비교 보정이 없고 본문 불일치가 있다.",
+      "date": "2026-12-16",
+      "article": "posts/202612-defending-crosses-elite.md"
+    },
+    {
+      "id": "202612-academy-psych-attributes",
+      "room": "research",
+      "title": "Coaching strategies to develop desired psychological attributes within academy soccer players",
+      "category": "심리",
+      "topics": [
+        "심리 특성",
+        "아카데미",
+        "지도 전략"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Wixey et al., J Applied Sport Psychology, 2024",
+      "url": "https://oro.open.ac.uk/95528",
+      "subtitle": "지도자 면담: 프로 진출에 필요한 심리 특성 8가지와 지도 전략 55개",
+      "body": "아카데미 지도자 면담으로 심리 특성 8가지(성장 의지, 요구 대처, 자기 인식, 감정 조절, 자신감, 목표 의욕, 노력, 회복탄력성)와 지도 전략 55개를 정리했다. 질적 연구이며 초록 기준 요약이다.",
+      "date": "2026-12-16",
+      "article": "posts/202612-academy-psych-attributes.md"
     }
   ]
 }
