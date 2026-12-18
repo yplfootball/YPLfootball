@@ -1524,6 +1524,83 @@
       "body": "아카데미 지도자 면담으로 심리 특성 8가지(성장 의지, 요구 대처, 자기 인식, 감정 조절, 자신감, 목표 의욕, 노력, 회복탄력성)와 지도 전략 55개를 정리했다. 질적 연구이며 초록 기준 요약이다.",
       "date": "2026-12-16",
       "article": "posts/202612-academy-psych-attributes.md"
+    },
+    {
+      "id": "202612-adolescent-overuse-injuries",
+      "room": "research",
+      "title": "Adolescent Soccer Overuse Injuries: A Review of Epidemiology, Risk Factors, and Management",
+      "category": "부상 예방",
+      "topics": [
+        "과사용 부상",
+        "성장 급등기",
+        "연전 대회"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Ayoub et al., IJERPH, 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12470140",
+      "subtitle": "27개 연구 리뷰: 성장 급등기(PHV) 전후 과사용 부상 증가",
+      "body": "10~18세 27개 연구 서술형 리뷰. PHV 전후 과사용 부상이 일관되게 많았고(1,000시간당 24.5 대 11.5건) 조직된 경기가 자유 놀이의 2배 넘으면 위험 35% 높았다. 설계 이질성이 크고 본문에 불일치가 있다.",
+      "date": "2026-12-17",
+      "article": "posts/202612-adolescent-overuse-injuries.md"
+    },
+    {
+      "id": "202612-transition-physical-demands",
+      "room": "research",
+      "title": "The mean and peak physical demands during transitional play and high pressure activities in elite football",
+      "category": "체력·전환",
+      "topics": [
+        "공수 전환",
+        "GPS",
+        "피지컬 요구"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Bortnik et al., Biology of Sport, 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9536371",
+      "subtitle": "프로 한 팀 10경기: 전환 구간 분당 이동 203m(경기 평균 110m)",
+      "body": "폴란드 1부 한 팀 10경기 GPS 분석. 전환은 평균 약 10초, 분당 총 이동 203m 대 90분 평균 110m, 스프린트 15.1m 대 1.6m. 한 팀 표본이고 강도 높은 구간만 골라 비교한 한계와 본문 불일치가 있다.",
+      "date": "2026-12-17",
+      "article": "posts/202612-transition-physical-demands.md"
+    },
+    {
+      "id": "202612-gk-u17-u19-physical",
+      "room": "research",
+      "title": "Preparing young soccer goalkeepers for the next level: analysis of differences in physical performance between U17 and U19 age groups during match play",
+      "category": "골키퍼",
+      "topics": [
+        "골키퍼",
+        "GPS",
+        "다이빙",
+        "연령별 부하"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Vladovic et al., Int J Performance Analysis in Sport, 2026",
+      "url": "https://pure.cardiffmet.ac.uk/cy/publications/preparing-young-soccer-goalkeepers-for-the-next-level-analysis-of/",
+      "subtitle": "U17은 이동 거리, U19는 다이빙이 더 많았어요",
+      "body": "U17과 U19 골키퍼를 GPS로 비교했다. 총 이동 거리는 U17이 많았고(d=1.16), 전체 다이빙(d=1.49)과 강한 다이빙(d=1.02)은 U19가 많았다. 골키퍼 수가 초록에 없고 초록 기준 요약이다.",
+      "date": "2026-12-18",
+      "article": "posts/202612-gk-u17-u19-physical.md"
+    },
+    {
+      "id": "202612-pcs-academy-coaches",
+      "room": "research",
+      "title": "Perceptual-cognitive skills in talent development environments: a survey of academy football coaches in the United Kingdom",
+      "category": "지도자 교육",
+      "topics": [
+        "지각-인지 능력",
+        "판단",
+        "지도자 설문"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Triggs et al., Frontiers in Psychology, 2026",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/28232/1/fpsyg-17-1751602.pdf",
+      "subtitle": "영국 아카데미 지도자 63명: 중요성은 모두 동의, 익숙함은 3%",
+      "body": "아카데미 지도자 63명 설문에서 지각-인지 능력의 중요도는 평균 4.62로 높았지만 매우 익숙하다는 응답은 3%, 관련 교육 경험은 36.5%였다. 판단과 주변 살피기를 가장 중시했다. 자기 보고 설문이며 본문 수치에 불일치가 있다.",
+      "date": "2026-12-18",
+      "article": "posts/202612-pcs-academy-coaches.md"
     }
   ]
 }
