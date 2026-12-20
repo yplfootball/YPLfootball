@@ -1601,6 +1601,46 @@
       "body": "아카데미 지도자 63명 설문에서 지각-인지 능력의 중요도는 평균 4.62로 높았지만 매우 익숙하다는 응답은 3%, 관련 교육 경험은 36.5%였다. 판단과 주변 살피기를 가장 중시했다. 자기 보고 설문이며 본문 수치에 불일치가 있다.",
       "date": "2026-12-18",
       "article": "posts/202612-pcs-academy-coaches.md"
+    },
+    {
+      "id": "202612-yyir1c-validity-u12",
+      "room": "research",
+      "title": "Ecological Validity and Reliability of an Age-Adapted Endurance Field Test in Young Male Soccer Players",
+      "category": "체력·피지컬",
+      "topics": [
+        "Yo-Yo 테스트",
+        "유소년 체력",
+        "어린이용 Yo-Yo",
+        "신뢰도"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Castagna et al., Journal of Strength and Conditioning Research, 2019",
+      "url": "https://doi.org/10.1519/jsc.0000000000002255",
+      "subtitle": "11세 축구선수 28명: 어린이용 Yo-Yo의 재측정 신뢰도와 경기 활동량 연결",
+      "body": "평균 11세 남자 축구선수 28명이 어린이용 Yo-Yo(YYIR1C)를 일주일 간격으로 두 번 측정했다. 재측정 신뢰도는 높았고(ICC 0.94, 오차 5.1%), 9대9 경기의 고강도 활동과 r=0.53이었다. 총 이동거리와는 약했다(r=0.30). 초록만 확인했다.",
+      "date": "2026-12-20",
+      "article": "posts/202612-yyir1c-validity-u12.md"
+    },
+    {
+      "id": "202612-submax-yoyo-schoolchildren",
+      "room": "research",
+      "title": "Reliability of Submaximal Yo-Yo Tests in 9- to 16-Year-Old Untrained Schoolchildren",
+      "category": "체력·피지컬",
+      "topics": [
+        "Yo-Yo 테스트",
+        "서브맥스",
+        "심박수",
+        "최대 노력"
+      ],
+      "type": "논문",
+      "status": "요약됨",
+      "source": "Póvoas et al., Pediatric Exercise Science, 2018",
+      "url": "https://doi.org/10.1123/pes.2017-0139",
+      "subtitle": "끝까지 달리지 않아도 심박수로 보는 어린이 Yo-Yo의 신뢰도",
+      "body": "9~16세 일반 학생에게 연령에 맞춘 서브맥스 Yo-Yo를 일주일 간격으로 반복했다. 심박수와 최대 거리 모두 체지방과 연령에 관계없이 신뢰도가 좋았고, 심박수는 거리와 음의 상관을 보였다. 대상이 운동하지 않는 학생이고 초록만 확인했다.",
+      "date": "2026-12-20",
+      "article": "posts/202612-submax-yoyo-schoolchildren.md"
     }
   ]
 }
